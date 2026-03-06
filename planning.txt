@@ -1,0 +1,99 @@
+Object Tier Functions needed:
+    Librarian-related functions:
+    - register_librarian()
+    - register_client()
+    - update_client()
+    - remove_client()
+    - add_document()
+    - update_document()
+    - retrieve_checkouts()
+
+    Client-related functions:
+    - search_documents()
+    - checkout_document()
+    - return_document()
+    - pay_overdue_fee()
+    - add_payment_method()
+    - delete_payment_method()
+
+    Useful functions to have (even if just for debugging purposes):
+    - get_librarians()
+    - get_clients()
+    - get_documents()
+    - get_authors()
+    - get_checkouts()
+
+Classes needed:
+- Librarian
+    Member variables
+    - ssn: string
+    - first_name: string
+    - last_name: string
+    - email: string
+    - password: string
+    - salary: int
+- Client
+    Member variables
+    - email: string
+    - password: string
+    - first_name: string
+    - last_name: string
+    - addresses: list of Addresses
+    - payment_methods: list of PaymentMethods
+- Address
+    Member variables
+    - street_number: string (because a street number could theoretically begin with 0)
+    - street_name: string
+    - city: string
+    - state: string
+    - zip: string (because there are zip codes that begin with 0)
+- PaymentMethod
+    Member variables
+    - email: string
+    - card_number: string (because a card number can start with 0)
+    - card_street_number: string (because a street number could theoretically begin with 0)
+    - card_street_name: string
+    - card_city: string
+    - card_state: string
+    - card_zip: string (because there are zip codes that begin with 0)
+- Book
+    Member variables
+    - document_id: int
+    - format: string
+    - title: string
+    - edition: int
+    - publisher: string  
+    - year: int
+    - pages: int
+    - isbn: string
+    - available_copies: int
+    - total_copies: int
+- JournalArticle
+    Member variables
+    - document_id: int 
+    - format: string
+    - title: string
+    - journal_name: string
+    - issue: string
+    - issue_number: int
+    - publisher: string
+    - year: int
+    - available_copies: int
+    - total_copies: int
+- Magazine
+    Member variables
+    - document_id: int
+    - format: string
+    - name: string
+    - month: string
+    - year: int
+    - publisher: string
+    - isbn: string
+    - available_copies: int 
+    - total_copies: int
+- Author
+    Member variables
+    - author_id: int
+    - first_name: string
+    - middle_name: string
+    - last_name: string

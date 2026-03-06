@@ -1,0 +1,97 @@
+CREATE TABLE Librarian (
+    ssn CHAR(11) PRIMARY KEY NOT NULL CHECK (ssn ~ '^(?!0{3})(?!6{3})[0-8]\d{2}-(?!0{2})\d{2}-(?!0{4})\d{4}$'),
+    first_name VARCHAR NOT NULL CHECK (first_name ~* '[a-z]([a-z]|-)*'),
+    last_name VARCHAR NOT NULL CHECK (last_name ~* '[a-z]([a-z]|-)*'),
+    email VARCHAR(64) NOT NULL UNIQUE CHECK (email ~* '^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+[.][A-Za-z]+$'),
+    password VARCHAR(128) NOT NULL CHECK (password ~* '[[:graph:]]{8,}'),
+    salary INT NOT NULL CHECK (salary >= 0)
+);
+
+CREATE TABLE Client (
+    email VARCHAR(64) NOT NULL PRIMARY KEY CHECK (email ~* '^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+[.][A-Za-z]+$'),
+    password VARCHAR(128) NOT NULL CHECK (password ~* '[[:graph:]]{8,}'),
+    first_name VARCHAR NOT NULL CHECK (first_name ~* '[a-z]([a-z]|-)*'),
+    last_name VARCHAR NOT NULL CHECK (last_name ~* '[a-z]([a-z]|-)*')
+);
+
+CREATE TABLE Client_Address (
+    email VARCHAR(64) NOT NULL REFERENCES Client,
+    address VARCHAR NOT NULL CHECK (address ~* '[A-Za-z0-9''\.\-\s\,]'),
+    PRIMARY KEY (email, address)
+);
+
+CREATE TABLE Document (
+    d_id INT NOT NULL CHECK (d_id >= 0), 
+    format VARCHAR CHECK (format = 'physical' OR format = 'electronic'),
+    publisher VARCHAR NOT NULL CHECK (publisher ~* '[[:print:]]+'), 
+    available_copies INT NOT NULL CHECK (available_copies >= 0 AND available_copies <= total_copies) DEFAULT 0,
+    total_copies INT NOT NULL CHECK (total_copies >= 0) DEFAULT 0,
+    PRIMARY KEY (d_id, format)
+);
+
+CREATE TABLE Book (
+    d_id INT NOT NULL, 
+    format VARCHAR,
+    title VARCHAR NOT NULL CHECK (title ~* '[[:print:]]+'), 
+    edition INT CHECK (edition >= 1),
+    year INT NOT NULL CHECK (year > 0),
+    pages INT NOT NULL CHECK (pages >= 0),
+    isbn CHAR(13) NOT NULL CHECK (isbn ~* '\d{13}'),
+    PRIMARY KEY (d_id, format),
+    FOREIGN KEY (d_id, format) REFERENCES Document (d_id, format)
+);
+
+CREATE TABLE Journal_Article (
+    d_id INT NOT NULL, 
+    format VARCHAR,
+    title VARCHAR NOT NULL CHECK (title ~* '[[:print:]]+'), 
+    journal_name VARCHAR NOT NULL CHECK (journal_name ~* '[[:print:]]+'),
+    issue INT NOT NULL CHECK (issue > 0),
+    issue_number INT NOT NULL CHECK (issue_number > 0),
+    year INT NOT NULL CHECK (year > 0),
+    PRIMARY KEY (d_id, format),
+    FOREIGN KEY (d_id, format) REFERENCES Document (d_id, format)
+);
+
+CREATE TABLE Magazine (
+    d_id INT NOT NULL, 
+    format VARCHAR,
+    name VARCHAR NOT NULL CHECK (name ~* '[[:print:]]+'),
+    month VARCHAR CHECK (LOWER(month) IN ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december')),
+    year INT NOT NULL CHECK (year > 0),
+    isbn CHAR(13) NOT NULL CHECK (isbn ~* '\d{13}'),
+    PRIMARY KEY (d_id, format),
+    FOREIGN KEY (d_id, format) REFERENCES Document (d_id, format)
+);
+
+CREATE TABLE Author (
+    a_id INT PRIMARY KEY NOT NULL CHECK (a_id >= 0),
+    first_name VARCHAR NOT NULL CHECK (first_name ~* '[a-z]([a-z]|-)*'), 
+    middle_name VARCHAR CHECK (middle_name ~* '[a-z]([a-z]|-)*'),
+    last_name VARCHAR NOT NULL CHECK (last_name ~* '[a-z]([a-z]|-)*')
+);
+
+CREATE TABLE Payment_Method (
+    email VARCHAR(64) NOT NULL, 
+    card_number VARCHAR(19) NOT NULL CHECK (card_number ~* '^\d{13,19}$'), 
+    card_address VARCHAR NOT NULL,
+    PRIMARY KEY (email, card_number, card_address),
+    FOREIGN KEY (email, card_address) REFERENCES Client_Address (email, address)
+);
+
+CREATE TABLE Checkout (
+    email VARCHAR(64) NOT NULL REFERENCES Client, 
+    d_id INT NOT NULL, 
+    format VARCHAR,
+    borrow_date DATE NOT NULL,
+    PRIMARY KEY (email, d_id, format),
+    FOREIGN KEY (d_id, format) REFERENCES Document (d_id, format)
+);
+
+CREATE TABLE Document_Author (
+    d_id INT NOT NULL, 
+    format VARCHAR, 
+    a_id INT NOT NULL REFERENCES Author,
+    PRIMARY KEY (d_id, format, a_id),
+    FOREIGN KEY (d_id, format) REFERENCES Document (d_id, format)
+);

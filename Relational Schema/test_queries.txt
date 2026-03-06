@@ -1,0 +1,26 @@
+INSERT INTO Librarian
+VALUES('473-05-2183', 'John', 'Smith', 'jsmith@gmail.com', 'das1481824_#', 79000);
+
+INSERT INTO Client
+VALUES('jfern@gmail.com', 'difjqe!1', 'Jack', 'Fern');
+
+INSERT INTO Client_Address
+VALUES('jfern@gmail.com', '782 Genericplace Road, Orlando, Florida, 29402');
+
+INSERT INTO Document
+VALUES(1, 'physical', 'AppleWorks', 5, 6);
+
+INSERT INTO Book
+VALUES(1, 'physical', 'The Train', 5, 2024, 26, '0061964360289');
+
+INSERT INTO Author
+VALUES(1, 'Jerry', 'Fire', 'Pullman');
+
+INSERT INTO Payment_Method
+VALUES('jfern@gmail.com', '2344283838487283', '782 Genericplace Road, Orlando, Florida, 29402');
+
+INSERT INTO Checkout
+VALUES('jfern@gmail.com', 1, 'physical', '1980-01-01');
+
+INSERT INTO Document_Author
+VALUES(1, 'physical', 1);

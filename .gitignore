@@ -1,0 +1,47 @@
+# --- Database / PostgreSQL ---
+# Ignore database dump files (backups)
+*.sql
+*.psql
+*.dump
+*.tar
+
+# Ignore specific large data files
+data/
+pgdata/
+*.csv
+*.json
+
+# --- Environment & Secrets ---
+# MUST IGNORE: Contains your DB_PASSWORD, DB_USER, and Connection Strings
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+config.json
+credentials.json
+
+# --- Node / Python / Java (Common for DB classes) ---
+node_modules/
+__pycache__/
+*.class
+target/
+.venv
+venv/
+env/
+
+# --- Operating System ---
+.DS_Store
+Thumbs.db
+
+# --- IDEs ---
+.vscode/
+.idea/
+*.swp
+
+# Ignore any virtual environment/python cache folders
+/env
+/__pycache__
+
+# Ignore secret file
+secret.txt
